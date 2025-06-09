@@ -6,7 +6,7 @@ import ("bufio"
 
 const Height = 8
 
-func asciiBuilder(filePath string) (map[rune][]string,error){
+func asciiLoader(filePath string) (map[rune][]string,error){
 	file, err := os.Open(filePath)
 	if err != nil {
 		return nil, fmt.Errorf("failed to open file: %w", err)
