@@ -14,7 +14,7 @@ func main() {
 	}
 
 	text := os.Args[1]
-	bannerFile := "standard.txt" // default banner
+	bannerFile := "banners/standard.txt" // default banner
 
 	// Handle optional banner file argument
 	if len(os.Args) == 3 {
