@@ -5,7 +5,7 @@ import (
 )
 
 // BuildAsciiArt converts input text to ASCII art using the provided character map
-func BuildAsciiArt(text string, charMap map[rune][]string) string {
+func BuildBanner(text string, charMap map[rune][]string) string {
 	if text == "" {
 		return ""
 	}
@@ -27,7 +27,7 @@ func BuildAsciiArt(text string, charMap map[rune][]string) string {
 		}
 
 		// Build ASCII art for each line
-		asciiLines := buildLineArt(line, charMap)
+		asciiLines := LineBuilder(line, charMap)
 		
 		// Add the ASCII art lines to result
 		for _, asciiLine := range asciiLines {
@@ -40,7 +40,7 @@ func BuildAsciiArt(text string, charMap map[rune][]string) string {
 }
 
 // buildLineArt builds ASCII art for a single line of text
-func buildLineArt(line string, charMap map[rune][]string) []string {
+func LineBuilder(line string, charMap map[rune][]string) []string {
 	if line == "" {
 		return []string{}
 	}

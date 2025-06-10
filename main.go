@@ -17,9 +17,9 @@ func main() {
 	bannerFile := "banners/standard.txt" // default banner
 
 	// Handle optional banner file argument
-	if len(os.Args) == 3 {
-		bannerFile = os.Args[2] + ".txt"
-	}
+	// if len(os.Args) == 3 {
+	// 	bannerFile = os.Args[2] + ".txt"
+	// }
 
 	// Handle empty string case
 	if text == "" {
@@ -40,6 +40,6 @@ func main() {
 	}
 
 	// Process the text and build ASCII art
-	result := ascii.BuildAsciiArt(text, charMap)
+	result := ascii.BuildBanner(text, charMap)
 	fmt.Print(result)
 }
