@@ -11,7 +11,8 @@ const Height = 8
 func LoadBanner(filePath string) (map[rune][]string, error) {
 	file, err := os.Open(filePath)
 	if err != nil {
-		return nil, fmt.Errorf("failed to open file: %w", err)
+		err = fmt.Errorf("failed to open file: %w", err)
+		// fmt.Println(err)
 	}
 	defer file.Close()
 
@@ -24,11 +25,9 @@ func LoadBanner(filePath string) (map[rune][]string, error) {
 
 		for i := 0; i < Height; i++ {
 			if !scanner.Scan() {
-
 				if char > 32 {
 					break
 				}
-				return nil, fmt.Errorf("unexpected EOF while reading character '%c' at line %d", char, i+1)
 			}
 			lines[i] = scanner.Text()
 		}
@@ -42,7 +41,8 @@ func LoadBanner(filePath string) (map[rune][]string, error) {
 	}
 
 	if err := scanner.Err(); err != nil {
-		return nil, fmt.Errorf("scanner error: %w", err)
+		err = fmt.Errorf("scanner error: %w", err)
+		// fmt.Println(err)
 	}
 
 	return banner, nil
